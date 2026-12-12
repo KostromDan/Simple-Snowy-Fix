@@ -1,6 +1,6 @@
 plugins {
 	id "com.modrinth.minotaur" version "2.+"
-	id "net.darkhax.curseforgegradle" version "1.1.+"
+	id "net.darkhax.curseforgegradle"
 }
 
 apply plugin: 'idea'
@@ -74,6 +74,7 @@ if (System.getenv("CF_TOKEN") != null) {
 
 		mainFile.addGameVersion("26.1", "26.1.1", "26.1.2", "26.2")
 		mainFile.addModLoader("Fabric", "Quilt")
+		mainFile.addEnvironment("Client", "Server")
 	}
 }
 

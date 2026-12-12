@@ -107,6 +107,7 @@ if (System.getenv("CF_TOKEN") != null) {
 
 		mainFile.addGameVersion("26.1", "26.1.1", "26.1.2", "26.2")
 		mainFile.addModLoader("NeoForge")
+		mainFile.addEnvironment("Client", "Server")
 	}
 }
 
