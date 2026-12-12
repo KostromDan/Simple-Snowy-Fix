@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 public class SimpleSnowyFixNeoForgeMixinPlugin implements IMixinConfigPlugin {
-    private static final String JO_CODE_CLASS = "com.dtteam.dynamictrees.worldgen.JoCode";
+    // private static final String JO_CODE_CLASS = "com.dtteam.dynamictrees.worldgen.JoCode";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -37,9 +37,9 @@ public class SimpleSnowyFixNeoForgeMixinPlugin implements IMixinConfigPlugin {
 
         mixins.addAll(SimpleSnowyFixCommonMixinPlugin.getCommonMixins());
 
-        if (SimpleSnowyFixCommonMixinPlugin.existsByResource(JO_CODE_CLASS)) {
-            mixins.add("JoCodeMixin");
-        }
+        // if (SimpleSnowyFixCommonMixinPlugin.existsByResource(JO_CODE_CLASS)) {
+        //     mixins.add("JoCodeMixin");
+        // }
 
         return mixins;
     }

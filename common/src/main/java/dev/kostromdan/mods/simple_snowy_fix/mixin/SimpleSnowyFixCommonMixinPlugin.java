@@ -10,7 +10,7 @@ import java.util.Set;
 
 public class SimpleSnowyFixCommonMixinPlugin implements IMixinConfigPlugin {
     private static final String OH_THE_TREES_YOULL_GROW_CLASS = "dev.corgitaco.ohthetreesyoullgrow.world.level.levelgen.feature.TreeFromStructureNBTFeatureV2";
-    private static final String REGIONS_UNEXPLORED_CLASS = "net.regions_unexplored.world.level.feature.tree.AshenTreeFeature";
+    // private static final String REGIONS_UNEXPLORED_CLASS = "net.regions_unexplored.world.level.feature.tree.AshenTreeFeature";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -41,11 +41,11 @@ public class SimpleSnowyFixCommonMixinPlugin implements IMixinConfigPlugin {
             mixins.add("TreeFromStructureNBTFeatureMixin");
         }
 
-        if (existsByResource(REGIONS_UNEXPLORED_CLASS)) {
-            mixins.add("RUTreeFeatureMixin");
-            mixins.add("RUBranchLeavesFeatureMixin");
-            mixins.add("RUJoshuaTreeFeatureMixin");
-        }
+        // if (existsByResource(REGIONS_UNEXPLORED_CLASS)) {
+        //     mixins.add("RUTreeFeatureMixin");
+        //     mixins.add("RUBranchLeavesFeatureMixin");
+        //     mixins.add("RUJoshuaTreeFeatureMixin");
+        // }
 
         return mixins;
     }

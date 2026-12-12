@@ -1,3 +1,4 @@
+/* Disabled until a Minecraft 26.3 port is available.
 package dev.kostromdan.mods.simple_snowy_fix.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -58,3 +59,4 @@ public class RUTreeFeatureMixin {
         return placed;
     }
 }
+*/

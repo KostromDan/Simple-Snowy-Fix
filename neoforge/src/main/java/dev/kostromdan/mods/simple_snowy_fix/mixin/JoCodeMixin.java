@@ -1,3 +1,4 @@
+/* Disabled until a Minecraft 26.3 port is available.
 package dev.kostromdan.mods.simple_snowy_fix.mixin;
 
 import com.dtteam.dynamictrees.api.voxmap.SimpleVoxmap;
@@ -25,3 +26,4 @@ public class JoCodeMixin {
         }
     }
 }
+*/

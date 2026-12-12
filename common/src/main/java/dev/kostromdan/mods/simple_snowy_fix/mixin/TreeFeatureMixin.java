@@ -4,9 +4,8 @@ import dev.kostromdan.mods.simple_snowy_fix.SimpleSnowyFixMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.At.Shift;
@@ -19,7 +18,7 @@ import java.util.Set;
 @Mixin(TreeFeature.class)
 public class TreeFeatureMixin {
     @Inject(
-            method = "place(Lnet/minecraft/world/level/levelgen/feature/FeaturePlaceContext;)Z",
+            method = "place(Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)Z",
             locals = LocalCapture.CAPTURE_FAILHARD,
             at = @At(
                     value = "INVOKE",
@@ -27,8 +26,9 @@ public class TreeFeatureMixin {
                     shift = Shift.BEFORE
             )
     )
-    private void snowOnLeaves(FeaturePlaceContext<TreeConfiguration> context, CallbackInfoReturnable<Boolean> cir, WorldGenLevel level, RandomSource random, BlockPos origin, TreeConfiguration treeFeatureConfig, Set<BlockPos> set, Set<BlockPos> set2, Set<BlockPos> set3, Set<BlockPos> set4) {
-        for (BlockPos leafPos : set3) {
+    private void snowOnLeaves(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin,
+                              CallbackInfoReturnable<Boolean> cir, Set<BlockPos> roots, Set<BlockPos> trunks, Set<BlockPos> foliage) {
+        for (BlockPos leafPos : foliage) {
             SimpleSnowyFixMod.placeSnowOnLeaves(level, leafPos, origin);
         }
     }
