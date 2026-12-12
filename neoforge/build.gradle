@@ -7,7 +7,7 @@ apply plugin: 'net.neoforged.moddev'
 apply plugin: 'idea'
 
 base {
-	archivesName = "simple_snowy_fix-${project.name}-26.1"
+	archivesName = "simple_snowy_fix-${project.name}-26.1-26.2"
 }
 
 neoForge {
@@ -24,7 +24,16 @@ configurations {
 	runtimeClasspath.extendsFrom localRuntime
 }
 
+repositories {
+	maven {
+		url = 'https://www.cursemaven.com'
+		content { includeGroup 'curse.maven' }
+	}
+}
+
 dependencies {
+	compileOnly "curse.maven:dynamictrees-252818:8588682"
+
 	// Common project source files for compilation
 	compileOnly project(':common').sourceSets.main.output
 }
@@ -80,7 +89,7 @@ if (System.getenv("MODRINTH_TOKEN") != null) {
 		versionType = release_type
 		changelog = parsedChangelog
 		uploadFile = tasks.jar
-		gameVersions = ["26.1-snapshot-11", "26.1-pre-1", "26.1-pre-2", "26.1-pre-3", "26.1-rc-1", "26.1-rc-2", "26.1-rc-3", "26.1"]
+		gameVersions = ["26.1", "26.1.1", "26.1.2", "26.2"]
 		loaders = ["neoforge"]
 	}
 }
@@ -96,7 +105,7 @@ if (System.getenv("CF_TOKEN") != null) {
 		mainFile.changelogType = "markdown"
 		mainFile.releaseType = release_type
 
-		mainFile.addGameVersion("26.1")
+		mainFile.addGameVersion("26.1", "26.1.1", "26.1.2", "26.2")
 		mainFile.addModLoader("NeoForge")
 	}
 }

@@ -1,6 +1,5 @@
 package dev.kostromdan.mods.simple_snowy_fix.mixin;
 
-import net.neoforged.fml.loading.LoadingModList;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -10,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 public class SimpleSnowyFixNeoForgeMixinPlugin implements IMixinConfigPlugin {
-    private static final String DYNAMIC_TREES_MOD_ID = "dynamictrees";
+    private static final String JO_CODE_CLASS = "com.dtteam.dynamictrees.worldgen.JoCode";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -38,10 +37,9 @@ public class SimpleSnowyFixNeoForgeMixinPlugin implements IMixinConfigPlugin {
 
         mixins.addAll(SimpleSnowyFixCommonMixinPlugin.getCommonMixins());
 
-        // Check if Dynamic Trees is loaded
-//        if (LoadingModList.get().getModFileById(DYNAMIC_TREES_MOD_ID)!=null) {
-//            mixins.add("JoCodeMixin");
-//        }
+        if (SimpleSnowyFixCommonMixinPlugin.existsByResource(JO_CODE_CLASS)) {
+            mixins.add("JoCodeMixin");
+        }
 
         return mixins;
     }

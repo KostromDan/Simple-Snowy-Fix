@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.Set;
 
 public class SimpleSnowyFixCommonMixinPlugin implements IMixinConfigPlugin {
-    private static final String OH_THE_TREES_YOULL_GROW_CLASS = "dev.corgitaco.ohthetreesyoullgrow.world.level.levelgen.feature.TreeFromStructureNBTFeature";
-    private static final String REGIONS_UNEXPLORED_CLASS = "net.regions_unexplored.world.level.feature.configuration.RuTreeConfiguration";
+    private static final String OH_THE_TREES_YOULL_GROW_CLASS = "dev.corgitaco.ohthetreesyoullgrow.world.level.levelgen.feature.TreeFromStructureNBTFeatureV2";
+    private static final String REGIONS_UNEXPLORED_CLASS = "net.regions_unexplored.world.level.feature.tree.AshenTreeFeature";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -37,13 +37,15 @@ public class SimpleSnowyFixCommonMixinPlugin implements IMixinConfigPlugin {
         List<String> mixins = new ArrayList<>();
         mixins.add("TreeFeatureMixin");
 
-//        if (existsByResource(OH_THE_TREES_YOULL_GROW_CLASS)) {
-//            mixins.add("TreeFromStructureNBTFeatureMixin");
-//        }
-//
-//        if (existsByResource(REGIONS_UNEXPLORED_CLASS)) {
-//            mixins.add("RUTreeFeatureMixin");
-//        }
+        if (existsByResource(OH_THE_TREES_YOULL_GROW_CLASS)) {
+            mixins.add("TreeFromStructureNBTFeatureMixin");
+        }
+
+        if (existsByResource(REGIONS_UNEXPLORED_CLASS)) {
+            mixins.add("RUTreeFeatureMixin");
+            mixins.add("RUBranchLeavesFeatureMixin");
+            mixins.add("RUJoshuaTreeFeatureMixin");
+        }
 
         return mixins;
     }
