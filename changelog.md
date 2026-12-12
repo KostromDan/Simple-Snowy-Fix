@@ -1,3 +1,7 @@
+2.2.3:
+
+- Ported to Minecraft 26.3 and 26.4.
+
 2.2.2:
 
 - Added Regions Unexplored support and improved Dynamic Trees compatibility.
